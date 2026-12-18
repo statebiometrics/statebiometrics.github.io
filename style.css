@@ -1,0 +1,105 @@
+/* Forest Biometrics Lab - site styles
+   Colors meet WCAG 2.1 AA contrast. Edit the variables below to restyle the whole site. */
+:root {
+  --maroon: #5d1725;      /* MSU maroon: headings, links */
+  --maroon-dark: #43101a;
+  --forest: #2f4a3a;      /* accent */
+  --ink: #1f2328;         /* body text */
+  --muted: #4a4f55;       /* secondary text (7:1 on white) */
+  --line: #d9d4cc;
+  --paper: #ffffff;
+  --sand: #f6f3ee;        /* section backgrounds */
+  --focus: #0b5fff;
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.65; font-size: 1.0625rem; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--maroon); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--maroon-dark); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--serif); color: var(--maroon); line-height: 1.25; }
+h2 { font-size: 1.6rem; margin: 2.5rem 0 1rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); }
+h3 { font-size: 1.2rem; margin: 0 0 .25rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--maroon); color: #fff; padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Header */
+.site-header { background: var(--maroon); color: #fff; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-top: .9rem; padding-bottom: .9rem; }
+.brand { display: flex; align-items: center; gap: .75rem; color: #fff; text-decoration: none; }
+.brand:hover { color: #fff; }
+.brand-name { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+.brand-sub { display: block; font-size: .85rem; opacity: .95; }
+.nav { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; }
+.nav a { color: #fff; text-decoration: none; padding: .45rem .7rem; border-radius: 4px; display: inline-block; font-weight: 500; }
+.nav a:hover { background: rgba(255,255,255,.14); }
+.nav a[aria-current="page"] { background: #fff; color: var(--maroon); }
+
+.page-head { background: var(--sand); border-bottom: 1px solid var(--line); }
+.page-head h1 { margin: 0; padding-top: 2.25rem; font-size: 2.2rem; }
+.page-head .lead { margin: .4rem 0 0; padding-bottom: 2rem; color: var(--muted); }
+.page-head h1:last-child { padding-bottom: 2rem; }
+.content { padding-bottom: 3rem; }
+
+/* Home */
+.hero { padding: 3rem 0 1rem; max-width: 50rem; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: .2rem 0 1rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; color: var(--forest); font-weight: 600; margin: 0; }
+.lead { font-size: 1.15rem; }
+.btn { display: inline-block; background: var(--maroon); color: #fff; padding: .65rem 1.2rem; border-radius: 4px; text-decoration: none; font-weight: 600; margin: .25rem .5rem .25rem 0; border: 2px solid var(--maroon); }
+.btn:hover { background: var(--maroon-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--maroon); }
+.btn-ghost:hover { background: var(--sand); color: var(--maroon-dark); }
+.cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.card { background: var(--sand); border-top: 4px solid var(--forest); padding: 1.1rem 1.2rem; border-radius: 4px; }
+.card p { margin: .4rem 0 0; font-size: .98rem; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 2.5rem; }
+
+/* People */
+.people { list-style: none; padding: 0; margin: 0; }
+.person { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.person:last-child { border-bottom: 0; }
+.person p { margin: .5rem 0; }
+.photo { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; background: var(--forest); position: relative; }
+.photo::before { content: attr(data-initials); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--serif); font-size: 2.6rem; }
+.photo img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+.role { color: var(--forest); font-weight: 600; margin-top: 0 !important; }
+.now, .small { font-size: .95rem; }
+.label { font-weight: 600; color: var(--ink); }
+.contact { font-weight: 500; }
+
+/* Research */
+.project { border-left: 4px solid var(--forest); padding: .25rem 0 .25rem 1.25rem; margin: 1.75rem 0; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; font-size: .95rem; margin: .75rem 0 0; }
+.meta dt { font-weight: 600; }
+.meta dd { margin: 0; }
+
+/* Publications */
+.note { background: var(--sand); padding: 1rem 1.2rem; border-radius: 4px; margin-top: 2rem; }
+.jump { margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.pubs { padding-left: 1.4rem; }
+.pubs li { margin: 0 0 .9rem; padding-left: .25rem; }
+.pubs strong { font-weight: 700; }
+
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+
+/* Footer */
+.site-footer { background: #24292f; color: #f0f0f0; padding: 2.25rem 0; font-size: .95rem; }
+.site-footer a { color: #ffd9de; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.f-title { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; margin: 0 0 .4rem; }
+.site-footer p { margin: 0; }
+.disclaimer { font-size: .85rem; color: #d8dadd; }
+
+@media (max-width: 640px) {
+  .person { grid-template-columns: 1fr; }
+  .photo { width: 120px; height: 120px; }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print { .site-header nav, .skip, .cta { display: none; } .site-header { background: none; color: #000; } .brand, .brand:hover { color: #000; } }
